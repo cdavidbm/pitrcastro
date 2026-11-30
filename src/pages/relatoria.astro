@@ -46,6 +46,39 @@ const anios = Array.from(
   new Set(fichas.map((f) => f.year).filter((y) => /^\d{4}$/.test(y)))
 ).sort((a, b) => Number(b) - Number(a));
 
+// Orden por defecto: año del expediente, del más reciente al más antiguo; dentro del mismo año,
+// por número de expediente (mayor primero) y primera instancia antes que segunda. Las fichas sin
+// año van al final. El navegador puede reordenar después (selector «Ordenar por» y encabezados).
+const numero = (v: string) => (/^\d{4}$/.test(v || '') ? Number(v) : 0);
+// Año y número del expediente: «2023-044», «1704-00-2021-008» o, en los del Consejo de Estado,
+// «11001-03-06-000-2015-00130-00(C)». Se toma la última pareja año-número.
+const expediente = (e: string): [number, number] => {
+  const todas = [...(e || '').matchAll(/((?:19|20)\d{2})\s*-\s*(\d{1,5})/g)];
+  const m = todas.at(-1);
+  return m ? [Number(m[1]), Number(m[2])] : [0, 0];
+};
+const RANGO_INSTANCIA: Record<string, number> = { primera: 0, segunda: 1 };
+const rangoInstancia = (i: string) => RANGO_INSTANCIA[i] ?? 2;
+const fichasOrdenadas = [...fichas].sort((a, b) => {
+  const ya = numero(a.year), yb = numero(b.year);
+  if (!ya !== !yb) return ya ? -1 : 1;
+  const [ea, na] = expediente(a.expediente), [eb, nb] = expediente(b.expediente);
+  return yb - ya || eb - ea || nb - na || rangoInstancia(a.instancia) - rangoInstancia(b.instancia)
+    || (a.titulo || '').localeCompare(b.titulo || '', 'es', { numeric: true });
+});
+
+const ORDENES = [
+  { valor: 'anio-desc', texto: 'Año: más recientes primero' },
+  { valor: 'anio-asc', texto: 'Año: más antiguos primero' },
+  { valor: 'publicacion-desc', texto: 'Publicadas recientemente' },
+  { valor: 'expediente-asc', texto: 'Expediente: menor a mayor' },
+  { valor: 'expediente-desc', texto: 'Expediente: mayor a menor' },
+  { valor: 'instancia-asc', texto: 'Instancia: primera a segunda' },
+  { valor: 'instancia-desc', texto: 'Instancia: segunda a primera' },
+  { valor: 'titulo-asc', texto: 'Título: A a Z' },
+  { valor: 'titulo-desc', texto: 'Título: Z a A' },
+];
+
 const totalFichas = fichas.length;
 const conArchivo = fichas.filter((f) => f.archivo).length;
 ---
@@ -104,6 +137,13 @@ const conArchivo = fichas.filter((f) => f.archivo).length;
             <option value="segunda">Segunda instancia</option>
             <option value="sin">Sin clasificar</option>
           </select>
+          <label class="controls-sort">
+            <i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i>
+            <span class="sr-only">Ordenar por</span>
+            <select id="sortSelect" aria-label="Ordenar por">
+              {ORDENES.map((o, i) => <option value={o.valor} selected={i === 0}>{o.texto}</option>)}
+            </select>
+          </label>
           <select id="perPageSelect" aria-label="Filas por página">
             <option value="25" selected>25</option>
             <option value="50">50</option>
@@ -130,19 +170,30 @@ const conArchivo = fichas.filter((f) => f.archivo).length;
         <table class="rel-table">
           <thead>
             <tr>
-              <th class="col-anio">Año</th>
-              <th class="col-instancia">Instancia</th>
-              <th class="col-expediente">Expediente</th>
-              <th class="col-titulo">Título</th>
+              <th class="col-anio" aria-sort="descending" data-campo="anio">
+                <button type="button" class="th-sort" data-campo="anio">Año <i class="fa-solid fa-sort-down" aria-hidden="true"></i></button>
+              </th>
+              <th class="col-instancia" aria-sort="none" data-campo="instancia">
+                <button type="button" class="th-sort" data-campo="instancia">Instancia <i class="fa-solid fa-sort" aria-hidden="true"></i></button>
+              </th>
+              <th class="col-expediente" aria-sort="none" data-campo="expediente">
+                <button type="button" class="th-sort" data-campo="expediente">Expediente <i class="fa-solid fa-sort" aria-hidden="true"></i></button>
+              </th>
+              <th class="col-titulo" aria-sort="none" data-campo="titulo">
+                <button type="button" class="th-sort" data-campo="titulo">Título <i class="fa-solid fa-sort" aria-hidden="true"></i></button>
+              </th>
               <th class="col-tamano">Tamaño</th>
               <th class="col-pdf">Archivo</th>
             </tr>
           </thead>
           <tbody>
-            {fichas.map((f) => (
+            {fichasOrdenadas.map((f) => (
               <tr
                 data-anio={f.year || ''}
+                data-publicacion={numero(f.yearCategoria) ? f.yearCategoria : ''}
+                data-expediente={expediente(f.expediente).join('-')}
                 data-instancia={f.instancia || 'sin'}
+                data-titulo={f.titulo || ''}
                 data-search={`${f.titulo} ${f.expediente} ${f.id}`.toLowerCase()}
               >
                 <td data-label="Año" class="td-anio">{f.year || '—'}</td>
@@ -282,6 +333,43 @@ const conArchivo = fichas.filter((f) => f.archivo).length;
     cursor: pointer;
   }
   .controls-filters select:focus { outline: none; border-color: var(--itrc-gold); }
+  .controls-sort { position: relative; display: inline-flex; align-items: center; }
+  .controls-sort i {
+    position: absolute;
+    left: var(--space-3);
+    color: var(--itrc-gold);
+    font-size: var(--font-size-xs);
+    pointer-events: none;
+  }
+  .controls-filters .controls-sort select { padding-left: var(--space-8); font-weight: 600; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .th-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  .th-sort i { font-size: 0.7em; opacity: 0.45; }
+  .th-sort:hover i, th[aria-sort='ascending'] .th-sort i, th[aria-sort='descending'] .th-sort i { opacity: 1; color: var(--itrc-gold); }
+  .th-sort:focus-visible { outline: 2px solid var(--itrc-gold); outline-offset: 2px; border-radius: 2px; }
+  .rel-table tbody tr[hidden] { display: none; }
   .btn-clear {
     padding: var(--space-3);
     border: 1px solid var(--theme-border);
@@ -442,6 +530,8 @@ const conArchivo = fichas.filter((f) => f.archivo).length;
     .controls-search { width: 100%; }
     .controls-filters { width: 100%; flex-wrap: wrap; }
     .controls-filters select { flex: 1; min-width: 0; padding: var(--space-2) var(--space-3); }
+    .controls-sort { flex: 1 1 100%; }
+    .controls-sort select { width: 100%; }
     .rel-table-section { padding: var(--space-4); }
     .rel-table { min-width: 700px; }
   }
@@ -456,13 +546,67 @@ const conArchivo = fichas.filter((f) => f.archivo).length;
     const filterAnio = document.getElementById('filterAnio') as HTMLSelectElement | null;
     const filterInstancia = document.getElementById('filterInstancia') as HTMLSelectElement | null;
     const perPageSel = document.getElementById('perPageSelect') as HTMLSelectElement | null;
+    const sortSel = document.getElementById('sortSelect') as HTMLSelectElement | null;
     const clearBtn = document.getElementById('clearFilters');
     const resultsCount = document.getElementById('resultsCount');
     const pagNav = document.getElementById('relPagination');
     const tbody = document.querySelector('.rel-table tbody') as HTMLTableSectionElement | null;
-    if (!tbody || !search || !filterAnio || !filterInstancia || !perPageSel || !pagNav) return;
+    if (!tbody || !search || !filterAnio || !filterInstancia || !perPageSel || !pagNav || !sortSel) return;
 
-    const allRows = Array.from(tbody.querySelectorAll('tr')) as HTMLTableRowElement[];
+    let allRows = Array.from(tbody.querySelectorAll('tr')) as HTMLTableRowElement[];
+
+    // ---- orden ----
+    type Campo = 'anio' | 'publicacion' | 'expediente' | 'instancia' | 'titulo';
+    const DIR_INICIAL: Record<Campo, 'asc' | 'desc'> = { anio: 'desc', publicacion: 'desc', expediente: 'asc', instancia: 'asc', titulo: 'asc' };
+    const RANGO: Record<string, number> = { primera: 0, segunda: 1 };
+    const num = (v?: string) => Number(v) || 0;
+    const exp = (r: HTMLTableRowElement) => (r.dataset.expediente || '0-0').split('-').map(Number);
+    const porAnio = (a: HTMLTableRowElement, b: HTMLTableRowElement) => num(b.dataset.anio) - num(a.dataset.anio);
+    const porExp = (a: HTMLTableRowElement, b: HTMLTableRowElement) => { const [ya, na] = exp(a), [yb, nb] = exp(b); return ya - yb || na - nb; };
+    const porInstancia = (a: HTMLTableRowElement, b: HTMLTableRowElement) => (RANGO[a.dataset.instancia || ''] ?? 2) - (RANGO[b.dataset.instancia || ''] ?? 2);
+    const porTitulo = (a: HTMLTableRowElement, b: HTMLTableRowElement) => (a.dataset.titulo || '').localeCompare(b.dataset.titulo || '', 'es', { numeric: true, sensitivity: 'base' });
+    // Valor principal de cada campo; 0 = sin dato, que siempre va al final
+    const valor: Record<Campo, (r: HTMLTableRowElement) => number> = {
+      anio: (r) => num(r.dataset.anio),
+      publicacion: (r) => num(r.dataset.publicacion),
+      expediente: (r) => exp(r)[0],
+      instancia: () => 1,
+      titulo: () => 1,
+    };
+
+    function ordenar(campo: Campo, dir: 'asc' | 'desc') {
+      const signo = dir === 'asc' ? 1 : -1;
+      const principal: Record<Campo, (a: HTMLTableRowElement, b: HTMLTableRowElement) => number> = {
+        anio: (a, b) => -porAnio(a, b),
+        publicacion: (a, b) => num(a.dataset.publicacion) - num(b.dataset.publicacion),
+        expediente: porExp,
+        instancia: porInstancia,
+        titulo: porTitulo,
+      };
+      allRows = [...allRows].sort((a, b) => {
+        const va = valor[campo](a), vb = valor[campo](b);
+        if (!va !== !vb) return va ? -1 : 1;
+        // desempate fijo: año reciente, expediente mayor, primera instancia antes que segunda
+        return signo * principal[campo](a, b) || porAnio(a, b) || -porExp(a, b) || porInstancia(a, b) || porTitulo(a, b);
+      });
+      tbody!.append(...allRows);
+      document.querySelectorAll<HTMLTableCellElement>('.rel-table th[data-campo]').forEach((th) => {
+        const activo = th.dataset.campo === campo;
+        th.setAttribute('aria-sort', activo ? (dir === 'asc' ? 'ascending' : 'descending') : 'none');
+        const icono = th.querySelector('i');
+        if (icono) icono.className = `fa-solid ${activo ? (dir === 'asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort'}`;
+      });
+      sortSel!.value = `${campo}-${dir}`;
+      const url = new URL(location.href);
+      if (campo === 'anio' && dir === 'desc') url.searchParams.delete('orden');
+      else url.searchParams.set('orden', `${campo}-${dir}`);
+      history.replaceState(null, '', url);
+    }
+
+    function ordenElegido(): [Campo, 'asc' | 'desc'] {
+      const [c, d] = (sortSel!.value || 'anio-desc').split('-') as [Campo, 'asc' | 'desc'];
+      return [c, d];
+    }
     let perPage = 25;
 
     function genPages(cur: number, tot: number): (number | string)[] {
@@ -503,7 +647,7 @@ const conArchivo = fichas.filter((f) => f.archivo).length;
       const startIdx = (page - 1) * size;
       const endIdx = Math.min(startIdx + size, total);
       filtered.forEach((row, i) => {
-        row.style.display = i >= startIdx && i < endIdx ? '' : 'none';
+        row.hidden = !(i >= startIdx && i < endIdx);
       });
       if (resultsCount) {
         resultsCount.textContent =
@@ -526,11 +670,21 @@ const conArchivo = fichas.filter((f) => f.archivo).length;
         const okAnio = !ya || row.dataset.anio === ya;
         const okIns = !ins || row.dataset.instancia === ins;
         if (okSearch && okAnio && okIns) filtered.push(row);
-        else row.style.display = 'none';
+        else row.hidden = true;
       }
       showPage(filtered, 1);
     }
 
+    sortSel.addEventListener('change', () => { ordenar(...ordenElegido()); applyFilters(); });
+    document.querySelectorAll<HTMLButtonElement>('.th-sort').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const campo = btn.dataset.campo as Campo;
+        const [actual, dir] = ordenElegido();
+        const nueva = actual === campo ? (dir === 'asc' ? 'desc' : 'asc') : DIR_INICIAL[campo];
+        ordenar(campo, nueva);
+        applyFilters();
+      });
+    });
     search.addEventListener('input', applyFilters);
     filterAnio.addEventListener('change', applyFilters);
     filterInstancia.addEventListener('change', applyFilters);
@@ -542,9 +696,16 @@ const conArchivo = fichas.filter((f) => f.archivo).length;
       search.value = '';
       filterAnio.value = '';
       filterInstancia.value = '';
+      ordenar('anio', 'desc');
       applyFilters();
     });
 
+    // Orden pedido en la dirección (?orden=publicacion-desc), si es uno válido
+    const pedido = new URLSearchParams(location.search).get('orden');
+    if (pedido && Array.from(sortSel.options).some((o) => o.value === pedido)) {
+      sortSel.value = pedido;
+      ordenar(...ordenElegido());
+    }
     applyFilters();
   }
 
