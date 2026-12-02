@@ -2,6 +2,7 @@ import * as React from 'react';
 import type { StrapiApp } from '@strapi/strapi/admin';
 
 import { instalarPegadoDesdeWord } from './pegar-desde-word';
+import { instalarPegadoEnBloques } from './pegar-en-bloques';
 import PreviewButton from './PreviewButton';
 
 /**
@@ -27,12 +28,16 @@ const SiteContentIcon = () =>
  *   1. "Contenido del sitio" — una entrada propia en el menú lateral que
  *      organiza los tipos de contenido como el menú del portal.
  *   2. "Ver en el sitio" — un enlace a la página pública desde el editor.
- *   3. Pegar desde Word: conserva párrafos y formato en los campos Markdown.
+ *   3. Pegar desde Word: conserva párrafos y formato en los campos Markdown y en el
+ *      editor visual (pegar-desde-word.ts y pegar-en-bloques.ts).
  */
 export default {
   config: {
     // Español disponible para quien publica (cada persona lo elige en su perfil).
     locales: ['es'],
+    // Panel limpio, como el de la intranet: sin tutoriales ni avisos de versiones de Strapi
+    tutorials: false,
+    notifications: { releases: false },
   },
   register(app: StrapiApp) {
     // Entrada propia en el menú lateral que organiza los 150+ tipos de
@@ -59,6 +64,8 @@ export default {
   bootstrap(app: StrapiApp) {
     // Pegar desde Word conserva párrafos, negrillas, cursivas, enlaces y listas (pegar-desde-word.ts).
     instalarPegadoDesdeWord();
+    // Y en el editor visual (bloques) de las noticias nuevas, igual que en la intranet
+    instalarPegadoEnBloques();
     // Botón "Ver en el sitio" en la barra derecha del editor. Lee el tipo de
     // contenido desde la dirección del navegador y arma el enlace a la página
     // pública correspondiente.

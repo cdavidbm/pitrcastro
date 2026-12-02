@@ -1,6 +1,7 @@
 import type { Core } from '@strapi/strapi';
 import fs from 'node:fs';
 import path from 'node:path';
+import { etiquetaDe } from './etiquetas';
 
 /**
  * Permisos públicos garantizados en cada arranque (idempotente).
@@ -96,9 +97,18 @@ async function ensurePublicPermissions(strapi: Core.Strapi) {
  * (única); en una actualización se conserva la que ya tenía, para que los enlaces no se rompan.
  * En el panel el campo queda de solo lectura (`formularios`).
  */
-const CON_SLUG_AUTOMATICO = ['api::noticia.noticia'];
+// Todos los tipos cuya dirección (slug) sale de un campo del título (noticias, álbumes, memorias,
+// informes, ponentes…): se calcula al arrancar, a partir de los esquemas.
+let CON_SLUG_AUTOMATICO: string[] = [];
+type ModeloSlug = { attributes: Record<string, { type?: string; targetField?: string }> };
+function tiposConSlug(strapi: Core.Strapi): string[] {
+  return Object.entries(strapi.contentTypes as unknown as Record<string, ModeloSlug>)
+    .filter(([uid, m]) => uid.startsWith('api::') && m.attributes.slug?.type === 'uid' && m.attributes.slug.targetField)
+    .map(([uid]) => uid);
+}
 
 function slugAutomatico(strapi: Core.Strapi) {
+  CON_SLUG_AUTOMATICO = tiposConSlug(strapi);
   strapi.documents.use(async (ctx, next) => {
     if (!CON_SLUG_AUTOMATICO.includes(ctx.uid) || (ctx.action !== 'create' && ctx.action !== 'update')) return next();
     const params = ctx.params as { data?: Record<string, unknown>; documentId?: string };
@@ -132,13 +142,15 @@ const FORMULARIOS: Record<string, { campos: Record<string, Campo>; filas: Fila[]
       categoria: { etiqueta: 'Categoría', ayuda: '«noticia» casi siempre; «periodico» solo para las ediciones del periódico.' },
       resumen: { etiqueta: 'Resumen', ayuda: 'Una o dos frases para la tarjeta del listado. Opcional.' },
       imagen: { etiqueta: 'Imagen principal', ayuda: 'La foto de la noticia, horizontal. Si no hay, el sitio pone la imagen institucional.' },
-      contenido: { etiqueta: 'Contenido', ayuda: 'El cuerpo de la noticia. Puede pegarlo directamente desde Word: se conservan los párrafos, las negrillas, las cursivas, los enlaces y las listas.' },
+      texto: { etiqueta: 'Contenido', ayuda: 'El cuerpo de la noticia. Se escribe como en Word, y se puede pegar directamente desde Word: se conservan los párrafos, las negrillas, las cursivas, los enlaces, las listas y los subtítulos.' },
+      contenido: { etiqueta: 'Contenido (formato anterior)', ayuda: 'Solo para las noticias publicadas antes de diciembre de 2026, que tienen aquí su texto en Markdown. Si una noticia tiene algo en «Contenido», se muestra eso. En las nuevas, deje este campo vacío.' },
     },
     filas: [
       [{ name: 'titulo', size: 12 }],
       [{ name: 'fecha', size: 6 }, { name: 'categoria', size: 6 }],
       [{ name: 'resumen', size: 12 }],
       [{ name: 'imagen', size: 12 }],
+      [{ name: 'texto', size: 12 }],
       [{ name: 'contenido', size: 12 }],
       [{ name: 'slug', size: 12 }],
     ],
@@ -147,7 +159,7 @@ const FORMULARIOS: Record<string, { campos: Record<string, Campo>; filas: Fila[]
   },
   'api::slider.slider': {
     campos: {
-      slides: { etiqueta: 'Banners', ayuda: 'Salen en este orden: arrastre cada uno por sus seis puntos para moverlo. Use «¿Se muestra?» para retirarlo sin borrarlo.' },
+      slides: { etiqueta: 'Banners', ayuda: 'Salen en este orden: arrástrelos (o use las flechas) para moverlos. Use «¿Se muestra?» para retirar uno sin borrarlo.' },
       autoplay: { etiqueta: 'Pasan solos' },
       interval: { etiqueta: 'Duración de cada banner (milisegundos)', ayuda: '6000 son seis segundos.' },
       name: { etiqueta: 'Nombre', oculto: true },
@@ -159,6 +171,42 @@ const FORMULARIOS: Record<string, { campos: Record<string, Campo>; filas: Fila[]
     ],
   },
 };
+
+/**
+ * Etiquetas en español en todos los formularios del panel (tipos y componentes). Solo cambia las
+ * que siguen con el nombre técnico del campo, que es lo que Strapi pone por defecto: una etiqueta
+ * escrita a mano no se toca. Las direcciones automáticas quedan de solo lectura.
+ */
+async function etiquetas(strapi: Core.Strapi) {
+  const cm = strapi.plugin('content-manager');
+  const grupos: [Record<string, { attributes: Record<string, unknown> }>, ReturnType<typeof cm.service>, string][] = [
+    [Object.fromEntries(Object.entries(strapi.contentTypes as unknown as Record<string, { attributes: Record<string, unknown> }>).filter(([uid]) => uid.startsWith('api::'))), cm.service('content-types'), 'tipos'],
+    [strapi.components as unknown as Record<string, { attributes: Record<string, unknown> }>, cm.service('components'), 'componentes'],
+  ];
+  let cambiados = 0;
+  for (const [modelos, servicio] of grupos) {
+    for (const [uid, modelo] of Object.entries(modelos)) {
+      const actual = await servicio.findConfiguration(modelo);
+      const metadatas = structuredClone(actual.metadatas ?? {});
+      let cambio = false;
+      for (const campo of Object.keys(modelo.attributes)) {
+        const m = metadatas[campo];
+        if (!m) continue;
+        const etiqueta = etiquetaDe(campo);
+        if (m.edit?.label === campo && etiqueta !== campo) { m.edit = { ...m.edit, label: etiqueta }; cambio = true; }
+        if (m.list?.label === campo && etiqueta !== campo) { m.list = { ...m.list, label: etiqueta }; cambio = true; }
+        if (campo === 'slug' && CON_SLUG_AUTOMATICO.includes(uid) && m.edit?.editable !== false) {
+          m.edit = { ...m.edit, editable: false, description: m.edit?.description || 'Se genera sola a partir del título al guardar. No se puede cambiar, para que los enlaces no se rompan.' };
+          cambio = true;
+        }
+      }
+      if (!cambio) continue;
+      await servicio.updateConfiguration(modelo, { settings: actual.settings, metadatas, layouts: actual.layouts });
+      cambiados++;
+    }
+  }
+  if (cambiados) strapi.log.info(`[bootstrap] etiquetas en español en ${cambiados} formularios`);
+}
 
 async function formularios(strapi: Core.Strapi) {
   const servicio = strapi.plugin('content-manager').service('content-types');
@@ -195,6 +243,7 @@ export default {
 
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     await ensurePublicPermissions(strapi);
+    await etiquetas(strapi);
     await formularios(strapi);
   },
 };

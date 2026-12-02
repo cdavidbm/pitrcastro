@@ -1511,7 +1511,7 @@ export interface ApiCiprepSpeakerCiprepSpeaker extends Struct.CollectionTypeSche
     photo: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     shortName: Schema.Attribute.String;
-    slug: Schema.Attribute.UID & Schema.Attribute.Required;
+    slug: Schema.Attribute.UID<'name'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> & Schema.Attribute.Private;
   };
@@ -1685,7 +1685,7 @@ export interface ApiGaleriaGaleria extends Struct.CollectionTypeSchema {
     originalUrl: Schema.Attribute.String;
     portada: Schema.Attribute.Component<'galeria.portada', false>;
     publishedAt: Schema.Attribute.DateTime;
-    slug: Schema.Attribute.UID & Schema.Attribute.Required;
+    slug: Schema.Attribute.UID<'titulo'>;
     titulo: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> & Schema.Attribute.Private;
@@ -2103,7 +2103,7 @@ export interface ApiNormativaDelitoNormativaDelito extends Struct.CollectionType
       Schema.Attribute.Private;
     normasRelacionadas: Schema.Attribute.JSON;
     publishedAt: Schema.Attribute.DateTime;
-    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    slug: Schema.Attribute.UID<'title'>;
     title: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> & Schema.Attribute.Private;
@@ -2264,7 +2264,7 @@ export interface ApiNormativaVigenciaNormativaVigencia extends Struct.Collection
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
-    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    slug: Schema.Attribute.UID<'title'>;
     title: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> & Schema.Attribute.Private;
@@ -2328,6 +2328,7 @@ export interface ApiNoticiaNoticia extends Struct.CollectionTypeSchema {
         maxLength: 600;
       }>;
     slug: Schema.Attribute.UID<'titulo'>;
+    texto: Schema.Attribute.Blocks;
     titulo: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
@@ -2708,7 +2709,7 @@ export interface ApiObservatorioEjeDeEducacionMemoriaObservatorioEjeDeEducacionM
     originalUrl: Schema.Attribute.Text;
     publishedAt: Schema.Attribute.DateTime;
     resumen: Schema.Attribute.Text;
-    slug: Schema.Attribute.UID & Schema.Attribute.Required;
+    slug: Schema.Attribute.UID<'titulo'>;
     titulo: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> & Schema.Attribute.Private;
@@ -3055,7 +3056,7 @@ export interface ApiObservatorioEjeDeParticipacionMemoriaObservatorioEjeDePartic
     originalUrl: Schema.Attribute.Text;
     publishedAt: Schema.Attribute.DateTime;
     resumen: Schema.Attribute.Text;
-    slug: Schema.Attribute.UID & Schema.Attribute.Required;
+    slug: Schema.Attribute.UID<'titulo'>;
     titulo: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> & Schema.Attribute.Private;
@@ -4777,7 +4778,7 @@ export interface ApiTransparenciaInformeTransparenciaInforme extends Struct.Coll
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
-    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    slug: Schema.Attribute.UID<'title'>;
     title: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> & Schema.Attribute.Private;

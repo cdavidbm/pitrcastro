@@ -24,7 +24,8 @@ export interface Noticia {
   resumen: string;
   /** URL de la imagen de portada; ya resuelta, nunca vacía. */
   imagen: string;
-  /** Cuerpo en markdown, tal como lo escribió la redacción. */
+  /** Cuerpo en markdown: el del editor visual («Contenido», convertido) o, en las noticias
+   *  anteriores, el que se escribió en Markdown («Contenido (formato anterior)»). */
   contenido: string;
   categoria: 'noticia' | 'periodico';
 }
@@ -50,9 +51,54 @@ export async function getNoticias(): Promise<Noticia[]> {
       fecha: n.fecha || '',
       resumen: n.resumen || '',
       imagen: mediaUrl(n.imagen) || IMAGEN_POR_DEFECTO,
-      contenido: n.contenido || '',
+      contenido: Array.isArray(n.texto) && n.texto.length ? bloquesAMarkdown(n.texto) : n.contenido || '',
       categoria: n.categoria === 'periodico' ? 'periodico' : 'noticia',
     }));
+}
+
+// ---------------------------------------------------------------- editor visual → markdown
+// Las noticias nuevas se escriben en el editor visual del panel (bloques de Strapi). Se pasan a
+// markdown para que todo lo demás —la página, «Descargar PDF», el buscador— las trate igual que a
+// las anteriores.
+type NodoTexto = { type: 'text'; text: string; bold?: boolean; italic?: boolean; underline?: boolean; strikethrough?: boolean; code?: boolean };
+type NodoEnLinea = NodoTexto | { type: 'link'; url: string; children: NodoTexto[] };
+type Bloque =
+  | { type: 'paragraph' | 'quote'; children: NodoEnLinea[] }
+  | { type: 'heading'; level: number; children: NodoEnLinea[] }
+  | { type: 'list'; format: 'ordered' | 'unordered'; children: { type: 'list-item'; children: NodoEnLinea[] }[] }
+  | { type: 'code'; children: NodoTexto[] }
+  | { type: 'image'; image: { url: string; alternativeText?: string | null } };
+
+const escapar = (t: string) => t.replace(/([\\`*_[\]<>])/g, '\\$1');
+function marcar(n: NodoTexto): string {
+  if (!n.text) return '';
+  if (n.code) return '`' + n.text + '`';
+  const m = n.text.match(/^(\s*)([\s\S]*?)(\s*)$/)!;
+  if (!m[2]) return n.text;
+  let t = escapar(m[2]);
+  if (n.bold) t = `**${t}**`;
+  if (n.italic) t = `*${t}*`;
+  if (n.strikethrough) t = `~~${t}~~`;
+  if (n.underline) t = `<u>${t}</u>`;
+  return m[1] + t + m[3];
+}
+const enLinea = (hijos: NodoEnLinea[]) =>
+  hijos.map((h) => (h.type === 'link' ? `[${h.children.map(marcar).join('')}](${h.url})` : marcar(h))).join('').replace(/\n/g, '  \n');
+
+export function bloquesAMarkdown(bloques: Bloque[]): string {
+  return bloques
+    .map((b) => {
+      switch (b.type) {
+        case 'heading': return `${'#'.repeat(Math.min(Math.max(b.level, 2), 4))} ${enLinea(b.children)}`;
+        case 'quote': return `> ${enLinea(b.children)}`;
+        case 'list': return b.children.map((li, i) => `${b.format === 'ordered' ? `${i + 1}.` : '-'} ${enLinea(li.children)}`).join('\n');
+        case 'code': return '```\n' + b.children.map((c) => c.text).join('') + '\n```';
+        case 'image': return `![${b.image.alternativeText ?? ''}](${mediaUrl(b.image) ?? b.image.url})`;
+        default: return enLinea(b.children);
+      }
+    })
+    .filter((t) => t.trim())
+    .join('\n\n');
 }
 
 /**

@@ -54,7 +54,7 @@ Es siempre preferible a borrarlo.
 Llega la instrucción de poner un banner del congreso, con la pieza gráfica
 adjunta:
 
-1. En la lista de banners, pulse **Add an entry** al final.
+1. En la lista de banners, pulse **Agregar una entrada** al final.
 2. Arrastre la imagen al recuadro **Imagen del banner**.
 3. En **Descripción de la imagen**:
    ```
@@ -74,7 +74,8 @@ En dos o tres minutos está en la portada.
 ## Cambiar el orden
 
 El orden de la portada es el de esta lista. Cada banner tiene a la derecha un
-asa (los seis puntos) para arrastrarlo arriba o abajo.
+asa (los seis puntos) para arrastrarlo arriba o abajo; en el celular, las flechas
+**↑ ↓**.
 
 El primero de la lista es el que se ve al entrar al portal.
 
@@ -94,11 +95,11 @@ vez de acumular.
 
 ## Ritmo del carrusel
 
-Arriba del todo, antes de la lista, hay dos ajustes que valen para todo el
-carrusel:
+Debajo de la lista hay dos ajustes que valen para todo el carrusel:
 
-- **Reproducción automática**: si las diapositivas cambian solas.
-- **Intervalo**: cuánto dura cada una, en milisegundos. `6000` son seis
-  segundos.
+- **Pasan solos**: si los banners cambian solos.
+- **Duración de cada banner (milisegundos)**: `6000` son seis segundos.
+
+Los campos y su orden son los mismos de «Banners del inicio» en la intranet.
 
 Rara vez hay que tocarlos.

@@ -24,7 +24,8 @@ Su guía rápida, con capturas en el celular, se entrega aparte.
 | **Categoría** | Sí | *Noticia* casi siempre. *Periódico* solo para las ediciones del periódico institucional |
 | **Resumen** | No | Dos o tres líneas; es lo que se lee en la tarjeta del listado |
 | **Imagen principal** | No | La foto de portada. Si la deja vacía se usa la imagen institucional |
-| **Contenido** | Sí | El cuerpo de la noticia. Se puede pegar desde Word |
+| **Contenido** | Sí | El cuerpo de la noticia, en el editor visual (como Word). Se puede pegar desde Word |
+| **Contenido (formato anterior)** | — | Solo para las noticias publicadas antes de diciembre de 2026, que guardan aquí su texto en Markdown. En las nuevas se deja vacío |
 | **Dirección (slug)** | — | La dirección web. Se genera sola al guardar; no se escribe |
 
 ### Sobre el slug
@@ -77,55 +78,38 @@ pública de la DIAN: destitución e inhabilidad general por diez años.
 
 **Imagen**: se arrastra la fotografía al recuadro.
 
-**Contenido** — el cuerpo, con la ciudad y fecha en negrita al inicio:
-```
-**Bogotá D.C., julio de 2026**
-
-La Agencia del Inspector General de Tributos, Rentas y Contribuciones
-Parafiscales —ITRC, en ejercicio de su función disciplinaria, profirió dos
-fallos sancionatorios contra una exservidora pública de la DIAN.
-
-## Las sanciones
-
-En el primer proceso se impuso destitución e inhabilidad general para ejercer
-cargos públicos por diez (10) años.
-
-## Qué sigue
-
-Los fallos quedan en firme una vez agotados los recursos de ley.
-```
+**Contenido** — el cuerpo, pegado desde Word o escrito en el editor: la ciudad y
+la fecha en negrita al inicio («**Bogotá D.C., julio de 2026**»), los párrafos y,
+si hace falta, subtítulos como «Las sanciones» o «Qué sigue».
 
 **Categoría**: `noticia`.
 
-Después, **Publish**.
+Después, **Publicar**.
 
 ## Cómo se escribe el contenido
 
-El cuerpo admite formato sencillo:
-
-| Para conseguir | Se escribe |
-|---|---|
-| **negrita** | `**texto**` |
-| *cursiva* | `*texto*` |
-| Un subtítulo | `## Subtítulo` |
-| Una lista | Una línea por punto, empezando con `- ` |
-| Un enlace | `[texto visible](/direccion)` |
-
-La barra de herramientas del editor tiene botones para todo esto; no es
-necesario memorizar los símbolos. En el celular, los de formato están en el
-menú **«…»** de la barra.
+**Contenido** es un editor visual, el mismo de la intranet: el texto se ve con su
+formato mientras se escribe. La barra tiene **B** (negrita), *I* (cursiva), U
+(subrayado), enlaces, listas y, en el selector de la izquierda, los subtítulos.
 
 ### Pegar desde Word
 
 Lo habitual es pegar el texto ya redactado en Word (o en Outlook, Google Docs o
-una página web). Al pegar en **Contenido**, el panel convierte el formato a estos
-símbolos: se conservan los **párrafos**, las **negritas**, las *cursivas*, los
-**enlaces**, las **listas** y los **subtítulos**. No se pegan fotos ni tablas.
+una página web). Al pegar en **Contenido** se conservan los **párrafos**, las
+**negritas**, las *cursivas*, los **enlaces**, las **listas** y los **subtítulos**.
+No se pegan fotos ni tablas. La conversión la hace
+`cms-strapi/src/admin/pegar-en-bloques.ts`.
 
-Sin esta conversión, el editor recibiría solo el texto plano y los párrafos
-quedarían fundidos en uno. La hace `cms-strapi/src/admin/pegar-desde-word.ts`.
+### Las noticias anteriores
 
-Para comprobar el resultado antes de publicar, pulse **Modo de vista previa**.
+Las noticias publicadas antes de diciembre de 2026 tienen su texto en **Contenido
+(formato anterior)**, escrito con símbolos de Markdown (`**negrita**`, `*cursiva*`,
+`## Subtítulo`, `[texto](/direccion)`). Para corregir una, se edita ahí mismo; al
+pegar en ese campo desde Word el formato también se convierte
+(`pegar-desde-word.ts`), y **Modo de vista previa** muestra el resultado.
+
+Si una noticia tiene algo en **Contenido**, el sitio muestra eso; si está vacío,
+muestra el formato anterior.
 
 Para insertar una imagen dentro del texto, use el botón de imagen de la barra.
 El editor escribe solo la referencia:

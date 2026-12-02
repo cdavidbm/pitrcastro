@@ -22,7 +22,7 @@ const CUENTA = { firstname: 'Prensa', lastname: 'ITRC', email: 'prensa@itrc.loca
 
 const NOTICIA = 'api::noticia.noticia';
 const SLIDER = 'api::slider.slider';
-const CAMPOS_NOTICIA = ['titulo', 'slug', 'fecha', 'resumen', 'imagen', 'contenido', 'categoria'];
+const CAMPOS_NOTICIA = ['titulo', 'slug', 'fecha', 'resumen', 'imagen', 'texto', 'contenido', 'categoria'];
 const CAMPOS_SLIDER = ['name', 'description', 'autoplay', 'interval',
   ...['image', 'imageMobile', 'imageAlt', 'title', 'subtitle', 'description', 'link', 'linkText', 'external', 'overlay', 'active', 'order'].map((c) => `slides.${c}`)];
 const cm = (a, subject, fields, conditions = []) => ({ action: `plugin::content-manager.explorer.${a}`, subject, properties: fields ? { fields } : {}, conditions });

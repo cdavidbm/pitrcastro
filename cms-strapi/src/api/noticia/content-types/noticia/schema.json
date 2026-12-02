@@ -38,6 +38,9 @@
         "images"
       ]
     },
+    "texto": {
+      "type": "blocks"
+    },
     "contenido": {
       "type": "richtext"
     },
