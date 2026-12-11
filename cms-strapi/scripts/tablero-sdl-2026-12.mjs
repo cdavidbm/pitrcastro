@@ -1,0 +1,37 @@
+#!/usr/bin/env node
+/**
+ * Observatorio · Eje de Medición — pedido del Observatorio (Henry Moreno, vía Martha Perea, 4-dic-2026):
+ * «Tablero de Control Ciudadanía SDL» (labor sancionatoria), con información de 2012 al 15 de octubre de 2026.
+ * Reemplaza el enlace de la tarjeta «Labor Sancionatoria» (el tablero SDL anterior). Se publica como enlace,
+ * no incrustado: la política del WAF bloquea los iframes externos. Es repetible.
+ *   Enlace anterior: https://app.powerbi.com/view?r=eyJrIjoiMzA0NDdhMjUtNDc2NC00NWZiLWExODUtNmQ2ODBmZDFkZWI1IiwidCI6ImE3MjVkMWRjLTNlNjQtNDI4My05NTVlLWRkNGU1MTM2MDhlNiJ9&embedImagePlaceholder=true
+ *
+ *   STRAPI_URL=http://127.0.0.1:1337 STRAPI_PASSWORD=… node scripts/tablero-sdl-2026-12.mjs --seco
+ */
+const BASE = process.env.STRAPI_URL || 'http://127.0.0.1:1337';
+const EMAIL = process.env.STRAPI_EMAIL || 'admin@itrc.local';
+const PASSWORD = process.env.STRAPI_PASSWORD || '';
+const SECO = process.argv.includes('--seco');
+if (!PASSWORD) { console.error('Falta STRAPI_PASSWORD'); process.exit(1); }
+
+const UID = 'api::observatorio-eje-de-medicion.observatorio-eje-de-medicion';
+const NUEVO = 'https://app.powerbi.com/view?r=eyJrIjoiMmQ3M2E5NGItMjBlZC00MDg2LThmODUtMmQ2ZTY3NmM2MjFhIiwidCI6ImE3MjVkMWRjLTNlNjQtNDI4My05NTVlLWRkNGU1MTM2MDhlNiJ9';
+const DESCRIPCION = 'Tablero de Control Ciudadanía SDL: indicadores de la labor sancionatoria, con información de 2012 al 15 de octubre de 2026';
+
+const j = async (r) => { if (!r.ok) throw new Error(`${r.status} ${r.url} ${(await r.text()).slice(0, 300)}`); return r.json(); };
+const token = (await j(await fetch(`${BASE}/admin/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: EMAIL, password: PASSWORD }) }))).data.token;
+const H = { Authorization: `Bearer ${token}` };
+const CM = `${BASE}/content-manager/single-types/${UID}`;
+const d = (await j(await fetch(CM, { headers: H }))).data;
+const t = d.dashboards.find((x) => x.titulo === 'Labor Sancionatoria');
+if (!t) throw new Error('No encuentro la tarjeta «Labor Sancionatoria»');
+if (t.url === NUEVO && t.descripcion === DESCRIPCION) { console.log('Ya está.'); process.exit(0); }
+console.log(`Labor Sancionatoria:\n  ${t.url}\n  → ${NUEVO}\n  «${t.descripcion}» → «${DESCRIPCION}»`);
+if (SECO) { console.log('(en seco: no se guardó nada)'); process.exit(0); }
+const dashboards = d.dashboards.map(({ id, ...x }) => (x.titulo === 'Labor Sancionatoria' ? { ...x, url: NUEVO, descripcion: DESCRIPCION } : x));
+const enlacesRelacionados = (d.enlacesRelacionados ?? []).map(({ id, ...x }) => x);
+await j(await fetch(CM, { method: 'PUT', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ title: d.title, description: d.description, icon: d.icon, intro: d.intro, dashboards, enlacesRelacionados }) }));
+await j(await fetch(`${CM}/actions/publish`, { method: 'POST', headers: H }));
+const ok = (await j(await fetch(CM, { headers: H }))).data;
+console.log(`✓ publicado · ${ok.dashboards.length} tableros (antes ${d.dashboards.length}) · relacionados ${ok.enlacesRelacionados.length}`);
+process.exit(0);
