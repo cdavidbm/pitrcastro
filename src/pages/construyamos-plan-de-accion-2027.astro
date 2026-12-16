@@ -1,0 +1,362 @@
+---
+/**
+ * Construyamos juntos el Plan de Acción 2027 — Agencia ITRC
+ *
+ * Convocatoria de la Oficina Asesora de Planeación (OAP) para que contratistas y
+ * practicantes propongan acciones para el Plan de Acción 2027. Basada en la
+ * presentación «Participación construcción Plan de Acción contratistas y practicantes».
+ * Mismo patrón que /buzon-etico-virtual: el formulario vive en Microsoft Forms y se
+ * abre en una pestaña nueva (el proveedor no permite incrustarlo).
+ */
+import Base from '../layouts/Base.astro';
+import HeroPage from '../components/HeroPage.astro';
+import { resolveUrl } from '../utils/url';
+
+const base = import.meta.env.BASE_URL;
+
+// Enlace público del formulario en Microsoft Forms («Recopilar respuestas» → copiar enlace).
+// Vacío: la página muestra que el formulario estará disponible pronto.
+const FORMULARIO = 'https://forms.cloud.microsoft/r/ypvJYhZccF';
+
+const breadcrumb = [
+  { label: 'Inicio', href: base },
+  { label: 'Participa', href: resolveUrl('/participa') },
+  { label: 'Plan de Acción 2027' },
+];
+
+const verbos = [
+  { icon: 'fa-people-group', t: 'Participar', d: 'Compartir ideas desde la experiencia de cada equipo.' },
+  { icon: 'fa-lightbulb', t: 'Proponer', d: 'Identificar oportunidades para mejorar la gestión institucional.' },
+  { icon: 'fa-handshake-angle', t: 'Contribuir', d: 'Aportar ideas y propuestas que fortalezcan la gestión institucional.' },
+];
+
+const pndAgencia = [
+  '6.3.3: Participa en el Sistema de Información Nacional de la Lucha contra la Corrupción y en el Bloque Élite de Búsqueda Anticorrupción.',
+  '5.3.3: Acompañará la prevención y detección de riesgos de corrupción en la operación aduanera.',
+];
+
+const pndDian = [
+  'Modernización tecnológica contra la evasión.',
+  'Gestión del riesgo automatizada en comercio exterior, para concentrar la inspección en operaciones de mayor riesgo.',
+  'Analítica e inteligencia artificial en el sector Hacienda contra la evasión, el contrabando y el fraude (6.4.1).',
+];
+
+const pndItrc = [
+  'Iniciativas que fortalezcan la función preventiva de la entidad y promuevan el intercambio de información.',
+  'Una estrategia de análisis de información que establezca necesidades de inspección, con focalización en la operación aduanera de impacto.',
+];
+
+const tipos = [
+  { icon: 'fa-arrows-rotate', t: 'Mejoras', d: 'Cambios que simplifiquen trámites, tiempos o formas de trabajo.' },
+  { icon: 'fa-screwdriver-wrench', t: 'Soluciones', d: 'Herramientas o acciones para resolver problemas recurrentes.' },
+  { icon: 'fa-diagram-project', t: 'Articulación', d: 'Ideas para fortalecer el trabajo entre dependencias y con otras entidades.' },
+  { icon: 'fa-rocket', t: 'Innovación', d: 'Nuevas formas de prestar servicios, gestionar información o generar resultados.' },
+];
+
+const pasos = [
+  { t: 'Ingresar', d: 'Abre el formulario de Microsoft Forms disponible en esta página.' },
+  { t: 'Seleccionar', d: 'Indica la dependencia o el tema al que corresponde tu propuesta.' },
+  { t: 'Describir', d: 'Explica tu propuesta y la necesidad o problema que busca resolver.' },
+  { t: 'Enviar', d: 'Indica cómo se podría verificar el logro y envía tu respuesta.' },
+];
+
+const preguntas = [
+  { icon: 'fa-lightbulb', t: 'Mi propuesta', d: '¿Qué acción o mejora sugiero?' },
+  { icon: 'fa-bullseye', t: 'Problema que resuelve', d: '¿Qué situación, necesidad u oportunidad atiende?' },
+  { icon: 'fa-chart-line', t: 'Verificación', d: '¿Qué resultado o evidencia permitiría verificar que la propuesta se logró implementar?' },
+  { icon: 'fa-building-columns', t: 'Área que la implementa', d: '¿Qué área o dependencia puede llevar a cabo la idea o propuesta?' },
+];
+---
+
+<Base
+  title="Construyamos juntos el Plan de Acción 2027"
+  description="Convocatoria de la Oficina Asesora de Planeación de la Agencia ITRC para que contratistas y practicantes propongan mejoras, soluciones e innovaciones para el Plan de Acción 2027."
+>
+  <HeroPage
+    title="Construyamos juntos el Plan de Acción 2027"
+    subtitle="Tu experiencia también construye el rumbo de la Agencia. Comparte tus propuestas con la Oficina Asesora de Planeación."
+    badge="Oficina Asesora de Planeación"
+    icon="fa-people-group"
+    breadcrumb={breadcrumb}
+  />
+
+  <!-- Intro + CTA -->
+  <section class="pa-section">
+    <div class="container pa-intro">
+      <div>
+        <h2 class="pa-h2 pa-h2--left">Todos son bienvenidos a participar</h2>
+        <p>
+          La Oficina Asesora de Planeación (OAP) abre este espacio para que
+          <strong>contratistas y practicantes</strong> hagan parte de la planeación institucional
+          de la Agencia ITRC. Las ideas que surjan del trabajo diario pueden convertirse en
+          <strong>acciones del Plan de Acción 2027</strong>.
+        </p>
+        <p>
+          Puedes proponer acciones para tu propia área o para otra dependencia. Solo necesitas
+          unos minutos y una idea concreta.
+        </p>
+        <a href="#formulario" class="pa-btn">
+          <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Enviar una propuesta
+        </a>
+      </div>
+      <div class="pa-verbos">
+        {verbos.map((v) => (
+          <div class="pa-verbo">
+            <i class={`fa-solid ${v.icon}`} aria-hidden="true"></i>
+            <div>
+              <h3>{v.t}</h3>
+              <p>{v.d}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contexto estratégico -->
+  <section class="pa-section pa-section--surface" aria-labelledby="contexto-title">
+    <div class="container">
+      <h2 id="contexto-title" class="pa-h2">Contexto estratégico</h2>
+      <p class="pa-lead">
+        El Plan de Acción 2027 parte del Mapa Estratégico 2023-2026 y de las apuestas del Plan
+        Nacional de Desarrollo 2026-2030 para la Agencia ITRC y para las entidades vigiladas.
+      </p>
+
+      <div class="pa-pnd">
+        <article class="pa-pnd__card">
+          <span class="pa-kicker">La Agencia en el PND</span>
+          <h3>Estrategias 6.3.3 y 5.3.3</h3>
+          <ul>{pndAgencia.map((t) => <li>{t}</li>)}</ul>
+        </article>
+        <article class="pa-pnd__card">
+          <span class="pa-kicker">Temas de interés · entidades vigiladas</span>
+          <h3>Lo que el PND espera de la DIAN</h3>
+          <ul>{pndDian.map((t) => <li>{t}</li>)}</ul>
+        </article>
+        <article class="pa-pnd__card pa-pnd__card--dark">
+          <span class="pa-kicker">Lo que se espera de la Agencia ITRC</span>
+          <ul>{pndItrc.map((t) => <li>{t}</li>)}</ul>
+        </article>
+      </div>
+      <p class="pa-fuente">
+        Fuente: Bases del PND 2026-2030, «Colombia, la Patria Milagro», 13 de noviembre de 2026.
+      </p>
+
+      <figure class="pa-mapa">
+        <img
+          src={resolveUrl('/documentos/media/2025/MAPA-ESTRATEGICO-2023-2026.jpg')}
+          alt="Mapa Estratégico 2023-2026 de la Agencia ITRC: objetivos estratégicos agrupados en cuatro perspectivas — Reconocimiento, Ciudadanía, Facilitadores, y Aprendizaje y crecimiento."
+          loading="lazy"
+        />
+        <figcaption>
+          Mapa Estratégico 2023-2026.
+          <a href={resolveUrl('/documentos/agencia/MAPA-ESTRATEGICO-2023-2026.pdf')} target="_blank" rel="noopener noreferrer">
+            Descargar en PDF
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Tipos de propuesta -->
+  <section class="pa-section" aria-labelledby="tipos-title">
+    <div class="container">
+      <h2 id="tipos-title" class="pa-h2">¿Qué tipo de propuestas se esperan?</h2>
+      <p class="pa-lead">
+        Piensa en una oportunidad concreta que pueda convertirse en una acción institucional.
+      </p>
+      <div class="pa-tipos">
+        {tipos.map((t) => (
+          <article class="pa-tipo">
+            <div class="pa-tipo__icon"><i class={`fa-solid ${t.icon}`} aria-hidden="true"></i></div>
+            <h3>{t.t}</h3>
+            <p>{t.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- La dinámica -->
+  <section class="pa-section pa-section--surface" aria-labelledby="dinamica-title">
+    <div class="container">
+      <h2 id="dinamica-title" class="pa-h2">Un recorrido sencillo</h2>
+      <p class="pa-lead">Ingresar, diligenciar y enviar.</p>
+      <ol class="pa-pasos">
+        {pasos.map((p, i) => (
+          <li class="pa-paso">
+            <span class="pa-paso__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Preguntas -->
+  <section class="pa-section" aria-labelledby="preguntas-title">
+    <div class="container">
+      <h2 id="preguntas-title" class="pa-h2">Tu propuesta, en cuatro preguntas</h2>
+      <p class="pa-lead">
+        El formulario te pedirá además tu nombre y tu dependencia.
+        ¡Una propuesta clara y concreta facilita su análisis posterior!
+      </p>
+      <div class="pa-preguntas">
+        {preguntas.map((q, i) => (
+          <div class="pa-pregunta">
+            <span class="pa-pregunta__num">{i + 1}</span>
+            <div>
+              <h3><i class={`fa-solid ${q.icon}`} aria-hidden="true"></i> {q.t}</h3>
+              <p>{q.d}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulario -->
+  <section id="formulario" class="pa-section pa-section--dark" aria-labelledby="form-title">
+    <div class="container">
+      <div class="pa-card">
+        <div class="pa-card__icon" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></div>
+        <h2 id="form-title" class="pa-card__titulo">Formulario de participación</h2>
+        {FORMULARIO ? (
+          <>
+            <p class="pa-card__texto">Se abrirá en una pestaña nueva.</p>
+            <a href={FORMULARIO} class="pa-card__boton" target="_blank" rel="noopener noreferrer">
+              <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+              <span>Enviar mi propuesta</span>
+              <i class="fa-solid fa-arrow-up-right-from-square pa-card__ext" aria-hidden="true"></i>
+            </a>
+            <p class="pa-card__nota">
+              El formulario está alojado en Microsoft Forms. Al enviarlo, autorizas el tratamiento de
+              tus datos conforme a la
+              <a href={resolveUrl('/proteccion-de-datos-personales')}>Política de Tratamiento de Datos Personales</a>.
+            </p>
+          </>
+        ) : (
+          <p class="pa-card__texto">El formulario estará disponible muy pronto en esta página.</p>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Próximos pasos -->
+  <section class="pa-section" aria-labelledby="pasos-title">
+    <div class="container">
+      <h2 id="pasos-title" class="pa-h2">Las ideas de hoy pueden convertirse en acciones de 2027</h2>
+      <div class="pa-siguientes">
+        <div class="pa-siguiente">
+          <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+          <p>
+            Las propuestas recibidas serán recopiladas por la OAP y transmitidas a las áreas
+            relacionadas, como insumo para la formulación del Plan de Acción 2027.
+          </p>
+        </div>
+        <div class="pa-siguiente">
+          <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+          <p>
+            Las propuestas que sean acogidas serán incluidas por las áreas responsables en sus
+            planes de acción.
+          </p>
+        </div>
+      </div>
+      <p class="pa-gracias">
+        Gracias por participar y aportar a la construcción colectiva del Plan de Acción 2027.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pa-section { padding: var(--space-16) var(--space-6); }
+  .pa-section--surface { background: var(--theme-surface); }
+  .pa-section--dark { background: var(--itrc-navy, #002147); }
+  .pa-h2 { font-size: var(--font-size-2xl, 1.6rem); color: var(--theme-heading, var(--itrc-navy)); text-align: center; margin: 0 0 var(--space-3); }
+  .pa-h2--left { text-align: left; }
+  .pa-lead { text-align: center; color: var(--theme-text-secondary, #555); max-width: 720px; margin: 0 auto var(--space-10); }
+  .pa-kicker { display: block; font-size: var(--font-size-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--itrc-gold, #b38b40); margin-bottom: var(--space-2); }
+
+  /* Intro */
+  .pa-intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-10); align-items: center; }
+  .pa-intro p { color: var(--theme-text, #333); line-height: 1.7; margin: 0 0 var(--space-4); }
+  .pa-btn { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-6); border-radius: var(--radius-full, 999px); background: var(--itrc-gold, #b38b40); color: var(--itrc-navy, #002147); font-weight: 700; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+  .pa-btn:hover, .pa-btn:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .pa-verbos { display: flex; flex-direction: column; gap: var(--space-4); }
+  .pa-verbo { display: flex; gap: var(--space-4); align-items: flex-start; background: var(--itrc-navy, #002147); color: #fff; border-radius: var(--radius-lg, 12px); padding: var(--space-5) var(--space-6); }
+  .pa-verbo i { font-size: 1.5rem; color: var(--itrc-gold, #b38b40); width: 2rem; text-align: center; margin-top: 2px; }
+  .pa-verbo h3 { margin: 0 0 var(--space-1, 4px); font-size: var(--font-size-base, 1rem); text-transform: uppercase; letter-spacing: .05em; color: #fff; }
+  .pa-verbo p { margin: 0; font-size: var(--font-size-sm); color: rgba(255,255,255,.9); line-height: 1.5; }
+
+  /* Contexto */
+  .pa-pnd { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+  .pa-pnd__card { background: var(--white, #fff); border: 1px solid var(--theme-border, #e8e8e8); border-radius: var(--radius-lg, 12px); padding: var(--space-6); }
+  .pa-pnd__card h3 { margin: 0 0 var(--space-3); color: var(--itrc-navy, #002147); font-size: var(--font-size-lg, 1.15rem); }
+  .pa-pnd__card ul { margin: 0; padding-left: 1.1rem; }
+  .pa-pnd__card li { font-size: var(--font-size-sm); color: var(--theme-text, #333); line-height: 1.55; margin-bottom: var(--space-2); }
+  .pa-pnd__card--dark { background: var(--itrc-navy, #002147); border-color: var(--itrc-navy, #002147); }
+  .pa-pnd__card--dark li { color: #fff; }
+  .pa-fuente { font-size: var(--font-size-xs); color: var(--theme-text-secondary, #555); margin: var(--space-3) 0 var(--space-10); }
+  .pa-mapa { margin: 0 auto; max-width: 900px; text-align: center; }
+  .pa-mapa img { width: 100%; height: auto; border-radius: var(--radius-lg, 12px); box-shadow: var(--shadow-md); background: #fff; }
+  .pa-mapa figcaption { margin-top: var(--space-3); font-size: var(--font-size-sm); color: var(--theme-text-secondary, #555); }
+  .pa-mapa a { color: var(--itrc-navy, #002147); font-weight: 700; }
+
+  /* Tipos */
+  .pa-tipos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }
+  .pa-tipo { background: var(--white, #fff); border: 1px solid var(--theme-border, #e8e8e8); border-radius: var(--radius-lg, 12px); padding: var(--space-8) var(--space-6); text-align: center; transition: transform .2s, box-shadow .2s; }
+  .pa-tipo:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .pa-tipo__icon { width: 64px; height: 64px; margin: 0 auto var(--space-4); border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(179,139,64,.12); color: var(--itrc-gold, #b38b40); font-size: 1.6rem; }
+  .pa-tipo h3 { margin: 0 0 var(--space-2); color: var(--theme-heading, var(--itrc-navy)); font-size: var(--font-size-lg, 1.15rem); }
+  .pa-tipo p { margin: 0; color: var(--theme-text-secondary, #555); font-size: var(--font-size-sm); line-height: 1.6; }
+
+  /* Pasos */
+  .pa-pasos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }
+  .pa-paso { text-align: center; position: relative; }
+  .pa-paso__num { width: 56px; height: 56px; margin: 0 auto var(--space-3); border-radius: 50%; background: var(--itrc-gold, #b38b40); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .pa-paso:not(:last-child)::after { content: "›"; position: absolute; top: 10px; right: calc(-1 * var(--space-6) / 2 - .3rem); font-size: 1.8rem; color: var(--itrc-gold, #b38b40); }
+  .pa-paso h3 { margin: 0 0 var(--space-2); color: var(--itrc-navy, #002147); font-size: var(--font-size-base, 1rem); text-transform: uppercase; letter-spacing: .05em; }
+  .pa-paso p { margin: 0; color: var(--theme-text-secondary, #555); font-size: var(--font-size-sm); line-height: 1.55; }
+
+  /* Preguntas */
+  .pa-preguntas { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); max-width: 960px; margin: 0 auto; }
+  .pa-pregunta { display: flex; gap: var(--space-4); align-items: flex-start; background: var(--theme-surface, #f7f7f7); border-radius: var(--radius-lg, 12px); padding: var(--space-6); }
+  .pa-pregunta__num { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; background: var(--itrc-navy, #002147); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .pa-pregunta h3 { margin: 0 0 var(--space-1, 4px); color: var(--itrc-navy, #002147); font-size: var(--font-size-base, 1rem); }
+  .pa-pregunta h3 i { color: var(--itrc-gold, #b38b40); margin-right: 4px; }
+  .pa-pregunta p { margin: 0; color: var(--theme-text, #333); font-size: var(--font-size-sm); }
+
+  /* Formulario (mismo patrón que /buzon-etico-virtual) */
+  .pa-card { position: relative; overflow: hidden; text-align: center; max-width: 640px; margin: 0 auto; padding: var(--space-10) var(--space-6) var(--space-8); border-radius: var(--radius-lg, 12px); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); color: #fff; }
+  .pa-card::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--itrc-gold, #b38b40); }
+  .pa-card__icon { width: 76px; height: 76px; margin: 0 auto var(--space-5); display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.28); font-size: 2rem; color: var(--itrc-gold, #b38b40); }
+  .pa-card__titulo { color: #fff; font-size: var(--font-size-xl, 1.35rem); margin: 0 0 var(--space-3); }
+  .pa-card__texto { color: rgba(255,255,255,.9); margin: 0 0 var(--space-7); }
+  .pa-card__texto:last-child { margin-bottom: 0; }
+  .pa-card__boton { display: inline-flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-8); border-radius: var(--radius-full, 999px); background: var(--itrc-gold, #b38b40); color: var(--itrc-navy, #002147); font-weight: 700; font-size: var(--font-size-lg, 1.15rem); text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; box-shadow: 0 8px 20px rgba(0,0,0,.22); }
+  .pa-card__boton:hover, .pa-card__boton:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,.28); }
+  .pa-card__ext { font-size: .8em; opacity: .75; }
+  .pa-card__nota { margin: var(--space-5) 0 0; font-size: var(--font-size-sm); color: rgba(255,255,255,.72); }
+  .pa-card__nota a { color: var(--itrc-gold, #b38b40); text-decoration: underline; }
+
+  /* Próximos pasos */
+  .pa-siguientes { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); max-width: 900px; margin: var(--space-8) auto 0; }
+  .pa-siguiente { display: flex; gap: var(--space-4); align-items: flex-start; background: rgba(179,139,64,.1); border-radius: var(--radius-lg, 12px); padding: var(--space-6); }
+  .pa-siguiente i { color: var(--itrc-gold, #b38b40); font-size: 1.5rem; margin-top: 2px; }
+  .pa-siguiente p { margin: 0; color: var(--theme-text, #333); line-height: 1.6; }
+  .pa-gracias { text-align: center; font-weight: 700; color: var(--itrc-navy, #002147); margin: var(--space-10) 0 0; }
+
+  @media (max-width: 960px) {
+    .pa-pnd, .pa-tipos { grid-template-columns: repeat(2, 1fr); }
+    .pa-pnd__card--dark { grid-column: 1 / -1; }
+    .pa-pasos { grid-template-columns: repeat(2, 1fr); }
+    .pa-paso:not(:last-child)::after { display: none; }
+  }
+  @media (max-width: 700px) {
+    .pa-intro, .pa-pnd, .pa-tipos, .pa-pasos, .pa-preguntas, .pa-siguientes { grid-template-columns: 1fr; }
+    .pa-card { padding: var(--space-8) var(--space-4) var(--space-6); }
+    .pa-card__boton { width: 100%; justify-content: center; padding: var(--space-4) var(--space-5); font-size: var(--font-size-base, 1rem); }
+  }
+</style>
