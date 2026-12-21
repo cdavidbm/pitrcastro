@@ -3,6 +3,7 @@
   "description": "Registro de talleres, eventos y actividades del Eje de Participación del Observatorio",
   "icon": "fa-photo-film",
   "banner": "https://www.itrc.gov.co/observatorio/wp-content/uploads/2021/12/banner-memorias-eje-de-participacion.png",
+  "dashboard": {"titulo": "Tablero de eventos del Observatorio Anticorrupción", "descripcion": "Eventos del Observatorio de 2020 a 2026, con corte al 16 de noviembre de 2026", "url": "https://app.powerbi.com/view?r=eyJrIjoiNGIyMTkyYmYtYTY1ZC00NzUxLThjM2QtZjc5NTI0YmNlZmM4IiwidCI6ImE3MjVkMWRjLTNlNjQtNDI4My05NTVlLWRkNGU1MTM2MDhlNiJ9", "icon": "fa-chart-bar"},
   "anios": [
     {
       "anio": "2026",

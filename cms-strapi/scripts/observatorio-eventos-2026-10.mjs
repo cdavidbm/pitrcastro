@@ -10,6 +10,7 @@
  *   3. su tarjeta en «Noticias del Observatorio», que enlaza a la memoria.
  * Además, las cuatro plenarias de RENOBA enlazan su comunicado desde la página «RENOBA».
  *
+ * Un evento con «sinNoticia»: true va solo a Memorias, sin tarjeta en Noticias.
  * Se omiten los seis eventos que Doris marcó «YA PUBLICADO» y el E37 (sesión RENOBA del 20-nov-2025),
  * que ya es una memoria publicada.
  *
@@ -134,7 +135,7 @@ if (agregadas || reemplazadas) { await guardarUnico(UID_INFO, info); if (!SECO) 
 console.log('\n3. Noticias del Observatorio');
 const noticias = await leerUnico(UID_NOTICIAS);
 const ya = new Set(noticias.noticias.map((n) => n.slug));
-const nuevas = EVENTOS.filter((e) => !ya.has(e.slug)).map((e) => ({
+const nuevas = EVENTOS.filter((e) => !ya.has(e.slug) && !e.sinNoticia).map((e) => ({
   slug: e.slug, fechaIso: e.fecha, fecha: fechaLarga(e.fecha), titulo: e.titulo, imagen: memorias.get(e.slug).imagen, resumen: memorias.get(e.slug).resumen, descripcion: '',
 }));
 console.log(`   ${nuevas.length} tarjetas nuevas (ya había ${noticias.noticias.length})`);
