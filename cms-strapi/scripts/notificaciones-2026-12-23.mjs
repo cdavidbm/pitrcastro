@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * Notificaciones y Traslados — pedido de Miguel David Sanabria, Subdirección de Instrucción Disciplinaria
- * (23-dic-2026; el correo dice «traslado 080», pero el formato y el PDF son el 082): Traslado 082 de 2026,
- * entrada nueva con su PDF (protegido, como llega, igual que los anteriores).
+ * (23-dic-2026; el correo dice «traslado 080», pero el formato y el PDF son el 082): Traslado 082 de 2026; y el
+ * Traslado 080 (Laura Camila Olarte, 18-dic, reenviado por Martha Perea ese día y pasado por alto: se publicó el
+ * 23-dic, último día de su término). Entradas nuevas con su PDF (protegido, como llega, igual que los anteriores).
  * Comprueba por categoría + expediente + fecha del auto antes de crear (079 y 104 comparten expediente y auto);
  * publica solo el documentId recién creado.
  *
@@ -22,6 +23,7 @@ if (!PASSWORD) { console.error('Falta STRAPI_PASSWORD'); process.exit(1); }
 const COMUN = { dependencia: 'SUBDIRECCION DE INSTRUCCION DISCIPLINARIA', vigencia: 2026 };
 const T = { categoria: 'traslado', tipoNotificacion: 'TRASLADO' };
 const NUEVAS = [
+  { ...T, nombre: 'TRASLADO 080-2026.pdf', origen: 'traslado-080/TRASLADO 080_protected.pdf', expediente: '1704-00-2025-154', tipoAuto: 'CORRE TRASLADO DE INFORME CONTABLE', fechaAuto: '14/12/2026', desde: '21/12/2026', hasta: '23/12/2026' },
   { ...T, nombre: 'TRASLADO 082-2026.pdf', origen: 'traslado-082/Traslado 082-2026_protected.pdf', expediente: '1704-00-2024-200', tipoAuto: 'ALEGATOS PREVIOS', fechaAuto: '20/11/2026', desde: '23/12/2026', hasta: '07/01/2027' },
 ];
 
