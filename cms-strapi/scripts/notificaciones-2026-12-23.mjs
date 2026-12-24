@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 /**
- * Notificaciones y Traslados — pedido de Miguel David Sanabria, Subdirección de Instrucción Disciplinaria
- * (23-dic-2026; el correo dice «traslado 080», pero el formato y el PDF son el 082): Traslado 082 de 2026; y el
- * Traslado 080 (Laura Camila Olarte, 18-dic, reenviado por Martha Perea ese día y pasado por alto: se publicó el
- * 23-dic, último día de su término). Entradas nuevas con su PDF (protegido, como llega, igual que los anteriores).
+ * Notificaciones y Traslados — pedidos de la Subdirección de Instrucción Disciplinaria (Laura Camila Olarte y
+ * Miguel David Sanabria, diciembre de 2026): Traslados 080 y 082 de 2026, entradas nuevas con su PDF (protegido,
+ * como llega, igual que los anteriores).
  * Comprueba por categoría + expediente + fecha del auto antes de crear (079 y 104 comparten expediente y auto);
  * publica solo el documentId recién creado.
  *

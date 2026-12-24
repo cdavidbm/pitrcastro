@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Agencia · Equipo Directivo — directora general (e) María Isabel Cruz Montilla, anunciada por Prensa el 23-dic-2026.
- * Solo nombre y cargo; la foto y el perfil quedan pendientes. No toca a los subdirectores. Es repetible.
+ * Actualiza nombre y cargo. No toca a los subdirectores. Es repetible.
  *
  *   STRAPI_URL=http://127.0.0.1:1337 STRAPI_PASSWORD=… node scripts/directora-encargada-2026-12.mjs --seco
  */

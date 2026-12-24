@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Observatorio · Eje de Educación · Artículos y publicaciones — pedido urgente de Paola Castro (COM-FT-002 del
+ * Observatorio · Eje de Educación · Artículos y publicaciones — pedido de Paola Castro (COM-FT-002 del
  * 22-dic-2026): Memorias del Segundo Congreso Internacional para la Protección de los Recursos Públicos – CIPREP 2026
  * (3 y 4 de agosto de 2026). Tarjeta al final de la lista, como las del CIPREP 2025, con la portada en
  * /images/ciprep/ y el PDF en /documentos/ciprep/ (copia local y árbol de trabajo del servidor). Es repetible.
