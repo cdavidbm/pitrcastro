@@ -18,7 +18,7 @@ if (!PASSWORD) { console.error('Falta STRAPI_PASSWORD'); process.exit(1); }
 const VIGENCIAS = { 309890: '2014', 312555: '2019', 4209823: '2021' }; // número del documento en la Contraloría → vigencia
 const NOMBRES = {
   '4.8.1': 'Informe de evaluación independiente del estado del Sistema de Control Interno',
-  '4.8.2': 'Informes de Evaluación y Auditoría de la Agencia (3LD)',
+  '4.8.2': 'Otros Informes', // como lo pide la Procuraduría (30-dic-2026)
 };
 
 const j = async (r) => { if (!r.ok) throw new Error(`${r.status} ${r.url} ${(await r.text()).slice(0, 300)}`); return r.json(); };
