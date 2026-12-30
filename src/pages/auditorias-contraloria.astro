@@ -12,20 +12,20 @@ const breadcrumb = [
 ];
 
 const auditorias = [
-  { titulo: 'Auditoría Contraloría — Vigencia 2014', url: 'https://www.contraloria.gov.co/es/resultados/proceso-auditor/auditorias-liberadas/-/document_library/wsvr/view_file/309890' },
-  { titulo: 'Auditoría Contraloría — Vigencia 2019', url: 'https://www.contraloria.gov.co/es/resultados/proceso-auditor/auditorias-liberadas/-/document_library/wsvr/view_file/312555' },
-  { titulo: 'Auditoría Contraloría — Vigencia 2021', url: 'https://www.contraloria.gov.co/es/resultados/proceso-auditor/auditorias-liberadas/-/document_library/wsvr/view_file/4209823' },
+  { titulo: 'Auditoría Contraloría — Vigencia 2014', url: '/documentos/transparencia/Informe-Auditoria-CGR-ITRC-Vigencia-2014.pdf' },
+  { titulo: 'Auditoría Contraloría — Vigencia 2019', url: '/documentos/transparencia/Informe-Auditoria-CGR-ITRC-Vigencia-2019.pdf' },
+  { titulo: 'Auditoría Contraloría — Vigencia 2021', url: '/documentos/transparencia/Informe-Auditoria-CGR-ITRC-Vigencia-2021.pdf' },
 ];
 ---
 <Base title={title} description={description}>
   <HeroPage title={title} subtitle={description} icon="fa-landmark" breadcrumb={breadcrumb} />
   <section class="ac-section"><div class="container">
-    <p class="ac-intro">Consulta las auditorías liberadas por la Contraloría General de la República sobre la Agencia ITRC. Los enlaces conducen al portal oficial de la Contraloría.</p>
+    <p class="ac-intro">Consulta las auditorías liberadas por la Contraloría General de la República sobre la Agencia ITRC. Cada informe se abre en PDF.</p>
     <div class="ac-list">{auditorias.map((a) => (
       <a href={a.url} target="_blank" rel="noopener noreferrer" class="ac-item">
-        <div class="ac-item__icon"><i class="fa-solid fa-landmark" aria-hidden="true"></i></div>
+        <div class="ac-item__icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
         <div class="ac-item__content"><h3>{a.titulo}</h3></div>
-        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        <i class="fa-solid fa-download" aria-hidden="true"></i>
       </a>
     ))}</div>
     <div class="back-link"><a href={`${base}transparencia`}><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a Transparencia</a></div>
