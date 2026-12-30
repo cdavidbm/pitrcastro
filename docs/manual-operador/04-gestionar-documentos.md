@@ -47,7 +47,7 @@ Suponga que la Subdirección de Auditoría le solicita publicar el Informe de Ge
 3. Pulse el botón **Add an entry** (o **+** según el componente) en la lista de documentos de esa categoría.
 4. Aparece un nuevo bloque con los campos vacíos. Complete:
    - **Nombre**: `Informe de gestión II Semestre 2025`
-   - **Archivo**: clic en el selector → en el Media Library, pestaña **Add new assets** → seleccione el PDF desde su computador → **Upload**.
+   - **Archivo**: clic en el selector → en la ventana que se abre, botón **Add more assets** → seleccione el PDF desde su computador → **Upload** → **Finish**.
    - **Año**: `2025`
 5. El nuevo documento debe quedar al principio de la lista (más recientes primero). Si quedó al final, arrástrelo hacia arriba con el ícono de seis puntos a la izquierda del bloque.
 6. Pulse **Save** para guardar el draft, y luego **Publish** para que el cambio se refleje en el sitio público.
@@ -98,8 +98,8 @@ Cuando el equipo técnico cambia la configuración de hosting (por ejemplo, move
 Para subir un binario al Media Library de Strapi:
 
 1. Sidebar → **Media Library**.
-2. Pulse **Add new assets**.
-3. Arrastre el archivo desde su computador o use el selector.
+2. Pulse **New** → **File upload**.
+3. Seleccione el archivo en su computador; la subida empieza sola.
 4. Strapi muestra el archivo en la grilla con su preview, tamaño y URL.
 
 Una vez en el Media Library, el archivo queda disponible para asociarlo a cualquier entrada (no solo a la que motivó la subida).
