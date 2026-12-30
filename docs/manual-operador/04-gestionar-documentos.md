@@ -54,22 +54,20 @@ Suponga que la Subdirección de Auditoría le solicita publicar el Informe de Ge
 
 > **Nota:** los documentos dentro de una categoría se muestran en el portal en el orden en que aparecen en la lista del CMS. Ubique siempre los documentos más recientes al principio.
 
-## Ejemplo práctico 2: Actualizar la tabla de contratación suscrita
+## Ejemplo práctico 2: Publicar la contratación suscrita del mes
 
 **Pasos:**
 
-1. En el CMS, abra **Content Manager** y seleccione la página de transparencia que aloja la tabla (ej: **Transparencia Contratación**).
-2. Localice la sección de contratación dentro del formulario de edición.
-3. Si necesita reemplazar el documento del período en curso:
-   - Encuentre el documento existente.
-   - Pulse el campo **Archivo** y suba el archivo actualizado al Media Library.
-   - Actualice el **Nombre** si cambió (por ejemplo, "Contratos suscritos 2025 — II semestre").
-4. Si necesita agregar un documento nuevo para un nuevo período:
-   - Pulse **Add an entry** dentro de la lista de documentos.
-   - Complete los campos como en el Ejemplo 1.
-5. **Save** y **Publish**.
+1. En **Media Library**, pulse **New** → **File upload** y suba el archivo del mes. Luego, en los tres puntos del archivo, pulse **Copy link to media**.
+2. En **Contenido del sitio**, elija **Transparencia** → **Contratación** y abra **Información Contractual**.
+3. En la lista de contratación suscrita, abra el año y, al final de los meses, pulse **Add an entry**.
+4. Complete los dos campos:
+   - **Periodo**: el mismo texto de los otros meses, con el mes nuevo (por ejemplo, "Relación de contratos suscritos a Diciembre de 2026").
+   - **Dirección (URL)**: pegue la dirección copiada y borre lo que está antes de `/uploads/`.
+5. El mes nuevo queda al final de la lista: arrástrelo al primer lugar con el ícono de seis puntos.
+6. Pulse **Publish**.
 
-> **Importante:** nunca borre un documento anterior de contratación. Las normas de transparencia exigen mantener el histórico disponible en el portal. Agregue el nuevo documento al comienzo de la lista, sin eliminar los existentes.
+> **Importante:** nunca borre un documento anterior de contratación. Las normas de transparencia exigen mantener el histórico disponible en el portal.
 
 ## Verificar que el enlace funciona
 

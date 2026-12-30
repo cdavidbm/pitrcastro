@@ -68,7 +68,8 @@ relacionados con un presunto fraude en falsos remates
 agencia-itrc-sanciona-disciplinariamente-a-exfuncionaria-de-la-dian
 ```
 
-**Fecha**: `04/07/2026` — la del comunicado.
+**Fecha**: `04/07/2026` — la del comunicado. Con el panel en inglés se escribe
+mes/día/año (`07/04/2026`); lo más seguro es elegir el día en el calendario.
 
 **Resumen**
 ```
