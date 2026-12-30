@@ -49,6 +49,16 @@ export async function strapiGet<T>(pathWithQuery: string): Promise<T> {
     return null as T;
   }
   const json = await res.json();
+  // Strapi entrega las listas por páginas: sin seguirlas, lo que pasa del pageSize desaparece del
+  // sitio sin aviso. Si falta una página, falla la compilación y el sitio publicado queda como está.
+  const { page = 1, pageCount = 1 } = json.meta?.pagination ?? {};
+  if (page < pageCount) {
+    const siguiente = new URL(url);
+    siguiente.searchParams.set('pagination[page]', String(page + 1));
+    const resto = await strapiGet<any[]>(siguiente.pathname + siguiente.search);
+    if (!resto) throw new Error(`[strapi] lista incompleta: ${pathWithQuery}, página ${page + 1} de ${pageCount}`);
+    return [...json.data, ...resto] as T;
+  }
   return json.data as T;
 }
 
