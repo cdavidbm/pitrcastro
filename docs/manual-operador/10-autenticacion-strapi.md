@@ -57,7 +57,7 @@ El administrador realiza este procedimiento cada vez que se incorpora un editor.
 
 El editor abre el enlace, define su contraseña inicial y entra al panel.
 
-> **Importante:** si el servidor de correo SMTP no está configurado, Strapi NO envía el enlace por correo automáticamente. Hay que copiarlo manualmente desde la pantalla de "Invite". Configurar SMTP es opcional pero recomendado para flujos de producción.
+> **Importante:** el panel no envía correos. El enlace siempre se copia a mano desde la pantalla de "Invite".
 
 ---
 
@@ -92,15 +92,11 @@ Cuando un editor deja de operar el portal:
 
 ### El editor olvidó su contraseña
 
-En la pantalla de login del CMS (`/admin/`):
+El panel **no envía correos**, así que el enlace **"Forgot your password?"** no sirve. El editor se lo pide al administrador, que hace lo siguiente:
 
-1. Hacer clic en **"Forgot your password?"**.
-2. Introducir el correo institucional asociado a la cuenta.
-3. Strapi envía un correo con un enlace de reset (si SMTP está configurado).
-
-Si SMTP no está configurado, el editor debe contactar al administrador, que puede:
-
-- Generar un nuevo enlace desde Settings → Administration Panel → Users → seleccionar usuario → **Reset password**, copiar el enlace y enviarlo al editor manualmente.
+1. Settings → Administration Panel → Users → clic sobre el usuario.
+2. Escribir una contraseña nueva en **Password** y repetirla en **Confirm password**.
+3. **Save**, y entregarla al editor por un canal seguro. El editor la cambia después en su perfil.
 
 ### Reset desde la consola del servidor (caso extremo)
 
@@ -157,7 +153,7 @@ Si se sospecha que la cuenta de un editor fue comprometida:
 | Problema | Causa probable | Solución |
 |----------|----------------|----------|
 | "No puedo iniciar sesión" — credenciales correctas | La cuenta está desactivada | Administrador: Settings → Users → marcar **Active** |
-| El enlace de invitación no llega por correo | SMTP no configurado en el CMS | Administrador copia manualmente el enlace desde la pantalla "Invite" |
+| El enlace de invitación no llega por correo | El panel no envía correos | Administrador copia manualmente el enlace desde la pantalla "Invite" |
 | "No tengo permiso para publicar" | El rol asignado no incluye permiso de publicar en ese content type | Administrador: revisar rol en Settings → Administration Panel → Roles |
 | El enlace de invitación expiró | Pasaron más de 30 días | Administrador: re-invitar al usuario; el sistema genera un enlace nuevo |
 | Sesión expira muy rápido | Configuración por defecto del JWT (8 h) | Aceptable para uso normal; si se requiere extender, ajustar `admin.auth.options.expiresIn` en `cms-strapi/config/admin.ts` |

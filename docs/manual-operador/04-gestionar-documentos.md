@@ -5,7 +5,7 @@
 Las páginas institucionales del portal (transparencia, informes, planes, normativa, etc.) muestran listas de documentos descargables. Hay dos formas en que esos documentos se almacenan:
 
 1. **Subidos al Media Library de Strapi** — el editor sube el PDF directamente desde el panel del CMS. Strapi guarda el binario y devuelve una URL pública estable. Es el flujo recomendado para documentos nuevos.
-2. **Servidos desde `/documentos/`** — colección histórica de PDFs migrados desde el portal anterior, alojados en `/var/www/itrc-web/documentos/` y servidos por nginx. El editor solo gestiona la referencia a la URL ya existente.
+2. **Servidos desde `/documentos/`** — colección histórica de PDFs migrados desde el portal anterior, alojados en `/var/www/portal_nuevo/documentos/` y servidos por nginx. El editor solo gestiona la referencia a la URL ya existente.
 
 En ambos casos lo que el editor edita es el campo **Documento** dentro del content type que aloja la lista (la página específica de transparencia, agencia, etc.).
 
@@ -87,7 +87,7 @@ El portal genera la URL final del archivo automáticamente. El editor no necesit
 
 | Origen del archivo | Forma de la URL |
 |--------------------|-----------------|
-| Subido al Media Library de Strapi | `/api/uploads/<hash>-<nombre>.pdf` (gestionado por Strapi) |
+| Subido al Media Library de Strapi | `/uploads/<nombre>_<hash>.pdf` (gestionado por Strapi) |
 | Migrado del portal anterior | `/documentos/<carpeta>/<nombre>.pdf` (servido por nginx) |
 | Externo (URL absoluta a otro servidor) | La URL tal como se ingrese, comenzando con `https://` |
 

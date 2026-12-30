@@ -69,7 +69,7 @@ Cuando el editor pulsa **Publish** en `/admin/`, esto ocurre sin intervención h
 5. El cambio queda visible en www.itrc.gov.co.
 ```
 
-Duración habitual: **unos 85 segundos** desde el Publish hasta que el HTML nuevo está en línea.
+Duración habitual: **dos a tres minutos** desde el Publish hasta que el HTML nuevo está en línea.
 
 Si el editor publica varias veces mientras un build está en curso, el servicio encola una sola recompilación al final y descarta los intermedios. No hay riesgo de saturarlo con clics.
 
@@ -79,7 +79,7 @@ Si el editor publica varias veces mientras un build está en curso, el servicio 
 
 Antes de pedir ayuda técnica, el operador puede correr estos chequeos:
 
-1. **Esperar 90 segundos** desde el Publish. El ciclo completo toma alrededor de ese tiempo.
+1. **Esperar tres minutos** desde el Publish. El ciclo completo toma alrededor de ese tiempo.
 2. **Refrescar con Ctrl+F5** o abrir la página en una ventana de incógnito. A veces el caché del navegador engaña.
 3. **Confirmar que la entrada quedó en estado "Published" en Strapi**. En el Content Manager, la etiqueta verde debe decir Published, no Draft.
 4. **Probar la URL directamente en `https://www.itrc.gov.co/<ruta>`**, no desde un enlace viejo.
@@ -112,7 +112,7 @@ Estas rutas son las que va a mencionar un desarrollador cuando pida un dato en s
 
 | Recurso | Dónde vive |
 |---|---|
-| Panel del CMS | `https://www.itrc.gov.co/admin/` |
+| Panel del CMS | `https://10.5.10.6/admin` (con la VPN de HostDime; por la dirección pública queda en blanco) |
 | API del CMS | `https://www.itrc.gov.co/api/` |
 | Sitio público | `https://www.itrc.gov.co/` |
 | HTML servido | `/var/www/portal_nuevo/` (dentro del servidor) |
@@ -143,7 +143,7 @@ El backup lo administra el equipo web. La replicación off-site y las snapshots 
 Este es el criterio práctico. El operador escala cuando:
 
 - Después de 5 minutos el Publish no se refleja en el sitio público.
-- El panel `/admin/` devuelve 502, 504 o queda en blanco.
+- El panel devuelve 502 o 504, o queda en blanco entrando por `https://10.5.10.6/admin` con la VPN conectada.
 - La subida de un PDF falla con "Tipo de archivo no permitido" y es un tipo que debería estar permitido.
 - Aparece un banner de error en Strapi que menciona base de datos, contenedor o webhook.
 - Hay que restaurar contenido borrado por accidente (los backups los aplica un desarrollador).

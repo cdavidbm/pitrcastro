@@ -17,7 +17,7 @@ El CMS cubre la mayoría de las tareas cotidianas de mantenimiento del portal. S
 ## Requisitos previos
 
 1. **Git**: instalado en su computador. Descarga en [git-scm.com](https://git-scm.com).
-2. **Node.js**: versión 18 o superior. Descarga en [nodejs.org](https://nodejs.org).
+2. **Node.js**: versión 20 o superior (el servidor usa la 22). Descarga en [nodejs.org](https://nodejs.org).
 3. **VS Code**: editor de código. Descarga en [code.visualstudio.com](https://code.visualstudio.com).
 4. **Acceso al repositorio**: debe tener permisos de escritura en el repositorio GitHub del portal.
 
@@ -143,13 +143,6 @@ salieron, pero **el sitio ya no los lee**: editarlos no cambia nada en el
 portal.
 
 
-## Subtítulo de sección
-
-Párrafo de contenido...
-```
-
-> **Nota:** El frontmatter debe respetar el formato YAML. Las comillas, los dos puntos y la indentación son importantes. No agregue caracteres especiales en los campos del frontmatter sin asegurarse de que estén entre comillas.
-
 ## Verificar cambios localmente
 
 Antes de enviar los cambios al repositorio, verifique que el portal funciona correctamente en su máquina local:
@@ -194,7 +187,7 @@ Una vez verificado que el portal funciona correctamente en local:
    git push origin main
    ```
 
-5. Verifique en GitHub (pestaña "Actions") que el deploy se ejecutó correctamente.
+5. Subir a GitHub **no publica** el cambio. Para publicarlo hay que copiar el archivo al servidor y recompilar: [`../despliegue.md`](../despliegue.md#publicar-un-cambio-de-código).
 
 > **Nota:** El mensaje del commit debe describir qué cambió y por qué. Mensajes como "cambios" o "actualización" no son útiles para el historial. Use mensajes como "docs: agrega contrato 2025-001 a sección de contratación" o "fix: corrige URL del informe de gestión I semestre".
 

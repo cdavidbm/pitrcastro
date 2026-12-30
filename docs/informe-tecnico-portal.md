@@ -17,7 +17,7 @@ soporte y los despliegues del portal `www.itrc.gov.co`.
 | Dirección IP | `10.5.10.6` (red privada del proveedor) |
 | Ubicación | Datacenter HostDime |
 | Sistema operativo | Ubuntu 24.04.3 LTS (kernel 6.8) |
-| Recursos | 2 núcleos · 7,8 GB de memoria · 192 GB de disco (53 % en uso) |
+| Recursos | 2 núcleos · 7,8 GB de memoria · 192 GB de disco (94 % en uso al 30 de diciembre de 2026) |
 | Interfaz de red | `ens33` — 10.5.10.6/24 |
 
 El servidor no es alcanzable directamente desde internet. El tráfico público
@@ -76,10 +76,10 @@ Visitante  →  Intermediario HostDime  →  nginx (10.5.10.6)
 
 | Ruta | Contenido | Tamaño |
 |---|---|---|
-| `/var/www/portal_nuevo` | El sitio publicado que sirve nginx | 7,0 GB |
+| `/var/www/portal_nuevo` | El sitio publicado que sirve nginx | 7,4 GB |
 | `/home/admweb/itrc-cms` | Código fuente y área de compilación | 11 GB |
 | `/var/www/portal_principal` | Aplicación de denuncias y archivos heredados | — |
-| `/root/backups/itrc` | Copias de seguridad | 25 GB |
+| `/root/backups/itrc` | Copias de seguridad | 26 GB |
 
 ---
 
@@ -211,16 +211,18 @@ requieren además reconstruir su contenedor.
 |---|---|
 | Tipo | Comodín `*.itrc.gov.co` |
 | Titular | Agencia del Inspector General de Tributos, Rentas y Contribuciones Parafiscales |
-| Ruta | `/etc/pki/tls/certs/STAR_itrc_gov_co2026.crt` |
-| **Vence** | **14 de octubre de 2026** |
+| El que ven los visitantes | Lo presenta el intermediario de HostDime. **Vence el 25 de febrero de 2027** |
+| El instalado en el servidor | `/etc/pki/tls/certs/STAR_itrc_gov_co2026.crt`. **Venció el 14 de octubre de 2026** |
 
-> Conviene agendar la renovación con antelación: al vencer, los navegadores
-> bloquean el acceso al portal.
+> El sitio público no se ve afectado, porque el visitante recibe el certificado
+> del intermediario. Conviene instalar también el vigente en el servidor y agendar
+> la renovación antes de febrero: al vencer el público, los navegadores bloquean
+> el acceso al portal.
 
 ### Copias de seguridad
 
 Tarea diaria a las **03:00** (`/usr/local/bin/backup-itrc-daily.sh`), con cuatro
-niveles de retención: día actual, día anterior, semanal y mensual. Ocupan 25 GB
+niveles de retención: día actual, día anterior, semanal y mensual. Ocupan 26 GB
 en `/root/backups/itrc`.
 
 Cada copia incluye la base de datos completa, los archivos subidos, los
@@ -300,7 +302,8 @@ y quedan registradas en el gestor de claves institucional.
 
 | Asunto | Detalle |
 |---|---|
-| Certificado TLS | Vence el 14 de octubre de 2026 |
+| Espacio en disco | 94 % en uso, 13 GB libres. Si se llena, no se puede publicar ni guardar copias |
+| Certificado TLS | El público vence el 25 de febrero de 2027; el instalado en el servidor venció el 14 de octubre de 2026 |
 | Copias de seguridad | Solo en el mismo servidor; sin destino externo |
 | Cortafuegos | `ufw` inactivo |
 | Puertos expuestos | 9001 y 3306 escuchan en todas las interfaces |

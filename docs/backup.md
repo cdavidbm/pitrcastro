@@ -35,7 +35,7 @@ Rotación grandfather-father-son con cuatro slots. La corrida diaria escribe el 
 | `weekly/` | Domingo más reciente | Los domingos |
 | `monthly/` | Día 1 del mes más reciente | El día 1 |
 
-Cada slot es un snapshot completo pero comparte inodos con el anterior vía hardlinks. Tamaño físico en régimen: unos 20 GB para los cuatro slots juntos (cada snapshot lógico ronda los 5 GB entre DB, media y binarios).
+Cada slot es un snapshot completo pero comparte inodos con el anterior vía hardlinks. Tamaño físico en régimen: unos 26 GB para los cuatro slots juntos (cada snapshot lógico ronda los 5 GB entre DB, media y binarios).
 
 ## Estructura en disco
 

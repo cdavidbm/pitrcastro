@@ -44,7 +44,7 @@ Al abrir la URL del CMS verá la pantalla de login de Strapi:
 2. Haga clic en **Login**.
 3. La primera vez que ingresa, Strapi le pedirá cambiar la contraseña inicial; siga el formulario.
 
-Si no recuerda la contraseña, use el enlace **"Forgot your password?"** del formulario. Strapi enviará un correo al buzón asociado a su cuenta con un enlace de recuperación.
+Si no recuerda la contraseña, pida al administrador del panel que le asigne una nueva ([Capítulo 10](10-autenticacion-strapi.md#f-recuperar-contraseña)). El enlace **"Forgot your password?"** no sirve: el panel no tiene configurado el envío de correos.
 
 > **Importante:** las cuentas son personales. No comparta credenciales. La trazabilidad de las publicaciones (autor, fecha) depende de que cada editor use su propia cuenta. Para alta y baja de usuarios, ver el [Capítulo 10](10-autenticacion-strapi.md).
 
@@ -127,7 +127,7 @@ Strapi v5 distingue entre **Draft** (borrador, no visible en el sitio público) 
 | **Unpublish** | Quita la entrada del sitio público sin borrarla del CMS. Vuelve a estado Draft. |
 | **Delete** | Borra la entrada del CMS. Si estaba publicada, también dispara un rebuild del sitio. |
 
-> **Nota:** después de pulsar **Publish**, el cambio aparece en el sitio público entre 2 y 4 minutos después (tiempo del build + rsync). Si pasados 10 minutos no aparece, revise el estado del workflow en GitHub → Actions.
+> **Nota:** después de pulsar **Publish**, el cambio aparece en el sitio público en dos o tres minutos. Si pasados 10 minutos no aparece, avise al equipo técnico.
 
 ## Búsqueda y filtros
 
