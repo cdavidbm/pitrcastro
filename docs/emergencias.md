@@ -99,7 +99,8 @@ ssh itrc-prod '
 vuelva a publicar: el sitio se regenera entero desde el contenido del CMS.
 
 > **Antes de cualquier cambio arriesgado, deje la copia hecha.** Tarda una
-> fracción de segundo y no gasta disco:
+> fracción de segundo y no gasta disco al crearla (después sí: bórrela cuando ya
+> no haga falta):
 > ```bash
 > ssh itrc-prod 'cp -al /var/www/portal_nuevo /var/www/portal_respaldo'
 > ```

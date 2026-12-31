@@ -17,7 +17,7 @@ soporte y los despliegues del portal `www.itrc.gov.co`.
 | Dirección IP | `10.5.10.6` (red privada del proveedor) |
 | Ubicación | Datacenter HostDime |
 | Sistema operativo | Ubuntu 24.04.3 LTS (kernel 6.8) |
-| Recursos | 2 núcleos · 7,8 GB de memoria · 192 GB de disco (94 % en uso al 30 de diciembre de 2026) |
+| Recursos | 2 núcleos · 7,8 GB de memoria · 192 GB de disco (80 % en uso al 30 de diciembre de 2026) |
 | Interfaz de red | `ens33` — 10.5.10.6/24 |
 
 El servidor no es alcanzable directamente desde internet. El tráfico público
@@ -302,7 +302,7 @@ y quedan registradas en el gestor de claves institucional.
 
 | Asunto | Detalle |
 |---|---|
-| Espacio en disco | 94 % en uso, 13 GB libres. Si se llena, no se puede publicar ni guardar copias |
+| Espacio en disco | 80 % en uso, 37 GB libres. Conviene vigilarlo: si se llena, no se puede publicar ni guardar copias |
 | Certificado TLS | El público vence el 25 de febrero de 2027; el instalado en el servidor venció el 14 de octubre de 2026 |
 | Copias de seguridad | Solo en el mismo servidor; sin destino externo |
 | Cortafuegos | `ufw` inactivo |

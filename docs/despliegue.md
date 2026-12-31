@@ -147,7 +147,8 @@ conserva cuatro puntos de restauración. Ver [`backup.md`](backup.md).
 
 Antes de una publicación arriesgada conviene dejar preparada una copia del sitio
 que funciona. Se hace por enlaces duros: tarda una fracción de segundo, no gasta
-disco y sobrevive al `rsync --delete` de la publicación siguiente.
+disco al crearla y sobrevive al `rsync --delete` de la publicación siguiente. Con
+cada publicación sí empieza a ocupar espacio: bórrela cuando ya no haga falta.
 
 ```bash
 ssh itrc-prod 'cp -al /var/www/portal_nuevo /var/www/portal_respaldo'
